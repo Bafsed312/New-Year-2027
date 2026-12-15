@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Звезда на ёлку</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse at top, #1b2a5a 0%, #0b1a3a 50%, #050b1f 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  #snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .start-screen {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    max-width: 480px;
+    animation: fadeIn .6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .tree-wrap {
+    position: relative;
+    width: 260px;
+    height: 320px;
+    margin: 0 auto 24px;
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50%      { transform: rotate(1.5deg); }
+  }
+
+  .tree-wrap svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,.5));
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: #ffd54f;
+    text-shadow: 0 0 20px rgba(255, 213, 79, .6);
+    margin-bottom: 8px;
+  }
+
+  p.subtitle {
+    color: #9fc7ff;
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0b1a3a;
+    background: linear-gradient(180deg, #ffe082, #ffb300);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 0 #b07800;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #b07800;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b07800;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<section class="start-screen">
+  <div class="tree-wrap">
+    <svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg">
+      <rect x="118" y="270" width="24" height="40" rx="3" fill="#6d4c41"/>
+      <polygon points="130,40 60,150 200,150" fill="#2e7d32"/>
+      <polygon points="130,90 45,210 215,210" fill="#388e3c"/>
+      <polygon points="130,150 30,280 230,280" fill="#43a047"/>
+      <circle cx="95"  cy="120" r="4" fill="#ffd54f"/>
+      <circle cx="165" cy="125" r="4" fill="#e53935"/>
+      <circle cx="75"  cy="180" r="4" fill="#1e88e5"/>
+      <circle cx="185" cy="190" r="4" fill="#ffd54f"/>
+      <circle cx="130" cy="160" r="4" fill="#e53935"/>
+      <circle cx="65"  cy="240" r="4" fill="#ffd54f"/>
+      <circle cx="195" cy="245" r="4" fill="#1e88e5"/>
+      <circle cx="110" cy="225" r="4" fill="#e53935"/>
+      <circle cx="155" cy="230" r="4" fill="#43a047"/>
+    </svg>
+  </div>
+
+  <h1>Звезда на ёлку</h1>
+  <p class="subtitle">Пройди 5 новогодних квестов и собери звезду!</p>
+
+  <button class="btn" onclick="startGame()">Начать</button>
+</section>
+
+<script>
+  function startGame() {
+    alert('🎄 Игра начнётся здесь! Скоро добавим 5 квестов.');
+  }
+
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    flakes = Array.from({ length: 70 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1 + Math.random() * 2.5,
+      s: 0.3 + Math.random() * 0.9,
+      d: Math.random() * Math.PI * 2
+    }));
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255, 255, 255, .85)';
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      f.y += f.s;
+      f.x += Math.sin(f.d) * 0.4;
+      f.d += 0.01;
+      if (f.y > canvas.height) {
+        f.y = -5;
+        f.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+</script>
+
+</body>
+</html>
